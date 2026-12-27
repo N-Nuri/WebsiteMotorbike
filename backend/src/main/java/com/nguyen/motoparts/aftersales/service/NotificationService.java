@@ -17,6 +17,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class NotificationService {
 
+    private static final int MAX_CONTENT = 500;
+
     private final NotificationRepository repository;
 
     public NotificationService(NotificationRepository repository) {
@@ -28,7 +30,8 @@ public class NotificationService {
         Notification n = new Notification();
         n.setAccountId(accountId);
         n.setType(type);
-        n.setContent(content);
+        // Cột nội dung dài 500: câu kèm lý do do người dùng nhập có thể vượt quá, cắt bớt thay vì làm hỏng giao dịch.
+        n.setContent(content.length() <= MAX_CONTENT ? content : content.substring(0, MAX_CONTENT - 1) + "…");
         return repository.save(n);
     }
 

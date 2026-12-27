@@ -38,7 +38,7 @@ public class AdminOrderController {
             @RequestParam(name = "status", required = false) String status,
             @RequestParam(name = "page", defaultValue = "0") int page,
             @RequestParam(name = "size", defaultValue = "20") int size) {
-        return orders.list(status, Math.max(page, 0), Math.min(Math.max(size, 1), 50));
+        return orders.list(status, PageResponse.safePage(page), Math.min(Math.max(size, 1), 50));
     }
 
     /** API: Admin xem chi tiết một đơn hàng. */

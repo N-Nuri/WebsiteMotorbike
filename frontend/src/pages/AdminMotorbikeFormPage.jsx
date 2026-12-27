@@ -146,19 +146,19 @@ export default function AdminMotorbikeFormPage() {
             <form className="ap-form" onSubmit={handleSubmit}>
                 <div className="ap-field">
                     <label htmlFor="mb-name">Tên xe *</label>
-                    <input id="mb-name" name="name" value={form.name} onChange={handleChange}
+                    <input id="mb-name" name="name" maxLength={255} value={form.name} onChange={handleChange}
                            required placeholder="Honda Wave Alpha 2019" />
                 </div>
 
                 <div className="ap-row">
                     <div className="ap-field">
                         <label htmlFor="mb-brand">Hãng *</label>
-                        <input id="mb-brand" name="brand" value={form.brand} onChange={handleChange}
+                        <input id="mb-brand" name="brand" maxLength={255} value={form.brand} onChange={handleChange}
                                required placeholder="Honda" />
                     </div>
                     <div className="ap-field">
                         <label htmlFor="mb-model">Dòng xe *</label>
-                        <input id="mb-model" name="model" value={form.model} onChange={handleChange}
+                        <input id="mb-model" name="model" maxLength={255} value={form.model} onChange={handleChange}
                                required placeholder="Wave Alpha" />
                     </div>
                 </div>
@@ -206,19 +206,19 @@ export default function AdminMotorbikeFormPage() {
                 <div className="ap-row">
                     <div className="ap-field">
                         <label htmlFor="mb-chassis">Số khung *</label>
-                        <input id="mb-chassis" name="chassisNumber" value={form.chassisNumber}
+                        <input id="mb-chassis" name="chassisNumber" maxLength={255} value={form.chassisNumber}
                                onChange={handleChange} required placeholder="RLHJC4710..." />
                     </div>
                     <div className="ap-field">
                         <label htmlFor="mb-engine">Số máy *</label>
-                        <input id="mb-engine" name="engineNumber" value={form.engineNumber}
+                        <input id="mb-engine" name="engineNumber" maxLength={255} value={form.engineNumber}
                                onChange={handleChange} required placeholder="JC47E..." />
                     </div>
                 </div>
 
                 <div className="ap-field">
                     <label htmlFor="mb-accident">Lịch sử tai nạn *</label>
-                    <textarea id="mb-accident" name="accidentHistory" rows={3} required
+                    <textarea id="mb-accident" name="accidentHistory" maxLength={255} rows={3} required
                               value={form.accidentHistory} onChange={handleChange}
                               placeholder="Gõ 'Không' nếu xe chưa từng tai nạn" />
                 </div>

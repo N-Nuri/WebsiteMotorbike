@@ -32,7 +32,7 @@ public class ProductController {
             @RequestParam(name = "page", defaultValue = "0") int page,
             @RequestParam(name = "size", defaultValue = "12") int size) {
 
-        int safePage = Math.max(page, 0);
+        int safePage = PageResponse.safePage(page);
         int safeSize = Math.min(Math.max(size, 1), 50);
 
         return productService.search(keyword, type, status, minPrice, maxPrice, safePage, safeSize);

@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 
 public record MotorbikeRequest(
         @NotBlank(message = "Vui lòng nhập tên xe.")
-        String name,
+        @Size(max = 255, message = "Tên xe tối đa 255 ký tự.") String name,
 
         @NotNull(message = "Vui lòng nhập giá.")
         @DecimalMin(value = "0", inclusive = false, message = "Giá phải lớn hơn 0.")
@@ -17,10 +17,10 @@ public record MotorbikeRequest(
         ProductStatus status,
 
         @NotBlank(message = "Vui lòng nhập hãng xe.")
-        String brand,
+        @Size(max = 255, message = "Hãng xe tối đa 255 ký tự.") String brand,
 
         @NotBlank(message = "Vui lòng nhập dòng xe.")
-        String model,
+        @Size(max = 255, message = "Dòng xe tối đa 255 ký tự.") String model,
 
         @NotNull(message = "Vui lòng nhập năm đăng ký.")
         @Min(value = 1980, message = "Năm đăng ký không hợp lệ.")
@@ -32,13 +32,13 @@ public record MotorbikeRequest(
         Integer ownerCount,
 
         @NotBlank(message = "Vui lòng nhập lịch sử tai nạn. Gõ 'Không' nếu xe chưa từng tai nạn.")
-        String accidentHistory,
+        @Size(max = 255, message = "Lịch sử tai nạn tối đa 255 ký tự.") String accidentHistory,
 
         @NotBlank(message = "Vui lòng nhập số khung.")
-        String chassisNumber,
+        @Size(max = 255, message = "Số khung tối đa 255 ký tự.") String chassisNumber,
 
         @NotBlank(message = "Vui lòng nhập số máy.")
-        String engineNumber,
+        @Size(max = 255, message = "Số máy tối đa 255 ký tự.") String engineNumber,
 
         @NotNull(message = "Vui lòng nhập số km đã đi.")
         @Min(value = 0, message = "Số km không được âm.")

@@ -132,7 +132,7 @@ export default function AdminSparePartFormPage() {
                     <label htmlFor="sp-name">Tên phụ tùng *</label>
                     <input
                         id="sp-name"
-                        name="name"
+                        name="name" maxLength={255}
                         value={form.name}
                         onChange={handleChange}
                         required
@@ -173,7 +173,7 @@ export default function AdminSparePartFormPage() {
                     <label htmlFor="sp-partType">Loại phụ tùng *</label>
                     <input
                         id="sp-partType"
-                        name="partType"
+                        name="partType" maxLength={255}
                         value={form.partType}
                         onChange={handleChange}
                         required

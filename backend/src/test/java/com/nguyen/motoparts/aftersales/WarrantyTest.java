@@ -405,6 +405,23 @@ class WarrantyTest {
         assertEquals(404, mvc.perform(auth(get("/api/admin/warranty-requests/khong-co"), admin)).andReturn().getResponse().getStatus());
     }
 
+    /** Lý do từ chối dài tối đa 500 ký tự vẫn phải xử lý được, dù câu thông báo cho khách sẽ dài hơn 500. */
+    @Test
+    void aFiveHundredCharacterRejectionReasonIsAccepted() throws Exception {
+        Customer c = register();
+        String orderId = placeOrder(c, newPart().getProductId());
+        complete(orderId);
+        String requestId = read(submit(c, firstOptionItem(c, orderId))).get("requestId").asText();
+        String reason = "d".repeat(500);
+
+        MvcResult r = postJson("/api/admin/warranty-requests/" + requestId + "/decide", adminToken(),
+                Map.of("approve", false, "note", reason));
+
+        System.out.println("input: lý do 500 ký tự | expected: 200 | actual: " + r.getResponse().getStatus());
+        assertEquals(200, r.getResponse().getStatus());
+        assertEquals(reason, read(r).get("request").get("decisionReason").asText());
+    }
+
     /**
      * Admin duyệt (ghi chú không bắt buộc) hoặc từ chối (cần lý do); đã xử lý thì không đổi nữa; khách thấy kết quả và
      * có thông báo.

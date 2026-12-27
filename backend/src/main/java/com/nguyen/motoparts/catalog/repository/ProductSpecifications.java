@@ -18,7 +18,9 @@ public final class ProductSpecifications {
             return null;
         }
         String kw = keyword.trim().toLowerCase();
-        return (root, query, cb) -> cb.like(cb.lower(root.<String>get("name")), "%" + kw + "%");
+        // % và _ khách gõ vào là ký tự thường, không phải ký tự đại diện của LIKE.
+        String literal = kw.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
+        return (root, query, cb) -> cb.like(cb.lower(root.<String>get("name")), "%" + literal + "%", '\\');
     }
 
     public static Specification<Product> hasStatus(ProductStatus status) {

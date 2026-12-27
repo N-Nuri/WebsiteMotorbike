@@ -13,6 +13,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 import java.util.Arrays;
 import java.util.LinkedHashMap;
@@ -107,6 +108,12 @@ public class GlobalExceptionHandler {
      * Các lỗi còn lại. Lỗi do Spring MVC tự phân loại (404 không có đường dẫn, 405 sai phương thức, 415...) giữ nguyên
      * mã của nó; lỗi khác ghi log và trả 500 với thông báo chung.
      */
+    /** Ảnh vượt giới hạn multipart: nói rõ giới hạn thay vì "Payload Too Large". */
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ResponseEntity<Map<String, String>> handleTooLarge(MaxUploadSizeExceededException ex) {
+        return ResponseEntity.status(HttpStatus.PAYLOAD_TOO_LARGE).body(Map.of("message", "Mỗi ảnh tối đa 5MB."));
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, String>> handleGeneral(Exception ex) {
         if (ex instanceof ErrorResponse er) {

@@ -60,6 +60,7 @@
 
 .product-card__footer {
     display: flex;
+    flex-wrap: wrap;           /* thẻ hẹp trên điện thoại: nhãn xuống dòng thay vì đẩy tràn màn hình */
     align-items: center;
     justify-content: space-between;
     gap: var(--s-2);

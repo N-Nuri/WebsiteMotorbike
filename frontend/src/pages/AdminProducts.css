@@ -205,3 +205,6 @@
     font-size: var(--fs-sm);
     color: var(--c-text-2);
 }
+
+/* Bảng 8 cột rộng hơn màn hình điện thoại: cuộn ngang trong khung, không kéo cả trang. */
+.ap-table-wrap { overflow-x: auto; }

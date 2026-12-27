@@ -113,6 +113,7 @@ export default function PhotoManager({ basePath, photos, onChange }) {
                 <input
                     type="text"
                     value={caption}
+                    maxLength={255}
                     onChange={(e) => setCaption(e.target.value)}
                     placeholder={files.length > 1 ? 'Chú thích chung cho cả lượt (không bắt buộc)' : 'Chú thích (không bắt buộc)'}
                 />

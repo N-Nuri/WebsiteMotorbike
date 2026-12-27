@@ -111,58 +111,60 @@ export default function AdminProductsPage() {
             )}
 
             {items.length > 0 && (
-                <table className="ap-table">
-                    <thead>
-                        <tr>
-                            <th>Ảnh</th>
-                            <th>Tên</th>
-                            <th>Loại</th>
-                            <th>Chi tiết</th>
-                            <th>Giá</th>
-                            <th>Tình trạng</th>
-                            <th>Tồn kho</th>
-                            <th>Thao tác</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {items.map((p) => (
-                            <tr key={p.productId}>
-                                <td>
-                                    {p.thumbnailUrl ? (
-                                        <img className="ap-thumb" src={p.thumbnailUrl} alt={p.name} />
-                                    ) : (
-                                        <span className="ap-no-thumb">—</span>
-                                    )}
-                                </td>
-                                <td>{p.name}</td>
-                                <td>{p.productType}</td>
-                                <td>{p.detail}</td>
-                                <td>{formatPrice(p.price)}</td>
-                                <td>{p.statusLabel}</td>
-                                <td>{p.typeCode === 'Motorbike' ? '—' : (p.stockQuantity ?? 0)}</td>
-                                <td className="ap-row-actions">
-                                    <Link
-                                        className="ap-btn"
-                                        to={
-                                            p.typeCode === 'Motorbike'
-                                                ? `/admin/products/motorbike/${p.productId}`
-                                                : `/admin/products/spare-part/${p.productId}`
-                                        }
-                                    >
-                                        Sửa
-                                    </Link>
-                                    <button
-                                        type="button"
-                                        className="ap-btn ap-btn-danger"
-                                        onClick={() => handleDelete(p)}
-                                    >
-                                        Xóa
-                                    </button>
-                                </td>
+                <div className="ap-table-wrap">
+                    <table className="ap-table">
+                        <thead>
+                            <tr>
+                                <th>Ảnh</th>
+                                <th>Tên</th>
+                                <th>Loại</th>
+                                <th>Chi tiết</th>
+                                <th>Giá</th>
+                                <th>Tình trạng</th>
+                                <th>Tồn kho</th>
+                                <th>Thao tác</th>
                             </tr>
-                        ))}
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            {items.map((p) => (
+                                <tr key={p.productId}>
+                                    <td>
+                                        {p.thumbnailUrl ? (
+                                            <img className="ap-thumb" src={p.thumbnailUrl} alt={p.name} />
+                                        ) : (
+                                            <span className="ap-no-thumb">—</span>
+                                        )}
+                                    </td>
+                                    <td>{p.name}</td>
+                                    <td>{p.productType}</td>
+                                    <td>{p.detail}</td>
+                                    <td>{formatPrice(p.price)}</td>
+                                    <td>{p.statusLabel}</td>
+                                    <td>{p.typeCode === 'Motorbike' ? '—' : (p.stockQuantity ?? 0)}</td>
+                                    <td className="ap-row-actions">
+                                        <Link
+                                            className="ap-btn"
+                                            to={
+                                                p.typeCode === 'Motorbike'
+                                                    ? `/admin/products/motorbike/${p.productId}`
+                                                    : `/admin/products/spare-part/${p.productId}`
+                                            }
+                                        >
+                                            Sửa
+                                        </Link>
+                                        <button
+                                            type="button"
+                                            className="ap-btn ap-btn-danger"
+                                            onClick={() => handleDelete(p)}
+                                        >
+                                            Xóa
+                                        </button>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
             )}
 
             {totalPages > 1 && (

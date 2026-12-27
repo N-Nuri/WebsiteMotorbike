@@ -31,7 +31,7 @@ public class NotificationController {
             @AuthenticationPrincipal AuthUser user,
             @RequestParam(name = "page", defaultValue = "0") int page,
             @RequestParam(name = "size", defaultValue = "20") int size) {
-        return service.listMine(user.accountId(), Math.max(page, 0), Math.min(Math.max(size, 1), 50));
+        return service.listMine(user.accountId(), PageResponse.safePage(page), Math.min(Math.max(size, 1), 50));
     }
 
     /** Số thông báo chưa đọc, cho menu Tài khoản. */

@@ -115,6 +115,13 @@ public class PhotoStorageService {
     }
 
     /** Đường dẫn công khai để trình duyệt hiển thị ảnh. */
+    /** Chú thích được lưu vào cột 255 ký tự: kiểm tra trước khi tải ảnh lên để không để lại tệp thừa. */
+    public static void requireShortCaption(String caption) {
+        if (caption != null && caption.length() > 255) {
+            throw new BadRequestException("Chú thích ảnh tối đa 255 ký tự.");
+        }
+    }
+
     public String publicUrl(String storagePath) {
         return url + "/storage/v1/object/public/" + bucket + "/" + storagePath;
     }

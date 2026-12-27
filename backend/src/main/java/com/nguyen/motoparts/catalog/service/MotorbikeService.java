@@ -122,6 +122,7 @@ public class MotorbikeService {
                             + " ảnh. Hãy xóa bớt ảnh cũ trước khi thêm ảnh mới.");
         }
 
+        PhotoStorageService.requireShortCaption(caption);
         String storagePath = photoStorage.upload(file, "motorbikes");
         try {
             VehiclePhoto photo = new VehiclePhoto();

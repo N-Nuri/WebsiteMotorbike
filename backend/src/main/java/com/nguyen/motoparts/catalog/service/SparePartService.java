@@ -75,6 +75,7 @@ public class SparePartService {
                             + " ảnh. Hãy xóa bớt ảnh cũ trước khi thêm ảnh mới.");
         }
 
+        PhotoStorageService.requireShortCaption(caption);
         String storagePath = photoStorage.upload(file, "spareparts");
         try {
             SparePartPhoto photo = new SparePartPhoto();
