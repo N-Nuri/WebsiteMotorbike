@@ -7,6 +7,18 @@ Tài liệu này là **hợp đồng làm việc chung** giữa hai thành viên
 
 ---
 
+## Tài khoản dùng thử (bản React, nhánh tieuluan)
+
+Dành cho bản demo. Tài khoản được tạo khi backend khởi động với các biến môi trường `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `DEMO_PASSWORD` đặt đúng như bảng dưới.
+
+| Vai trò | Email | Mật khẩu |
+|---|---|---|
+| Admin | `admin@motoparts.demo` | `juH67mgyiL47Em` |
+| Test 1 (Khách) | `khach1@motoparts.demo` | `GRnU37xQ2LsUNT` |
+| Test 2 (Khách) | `khach2@motoparts.demo` | `GRnU37xQ2LsUNT` |
+
+---
+
 ## 1. Công nghệ
 
 | Thành phần | Dùng |

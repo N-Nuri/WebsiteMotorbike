@@ -78,6 +78,9 @@ app:
     # Tùy chọn: tạo admin đầu tiên khi khởi động nếu đặt cả hai biến.
     email: ${ADMIN_EMAIL:}
     password: ${ADMIN_PASSWORD:}
+  demo:
+    # Tùy chọn: đặt thì tạo hai tài khoản khách dùng thử, dùng chung mật khẩu này (từ 8 ký tự).
+    password: ${DEMO_PASSWORD:}
   supabase:
     # Lưu ảnh sản phẩm trên Supabase Storage. Khóa service_role là bí mật:
     # chỉ đặt bằng biến môi trường SUPABASE_KEY, không ghi vào file này.

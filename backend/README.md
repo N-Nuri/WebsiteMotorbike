@@ -99,6 +99,7 @@ Tài khoản bị khóa (có dòng trong `AccountLock`) bị chặn ở mọi re
 | `JWT_EXPIRATION_MINUTES` | Thời hạn token, mặc định 120. |
 | `CORS_ALLOWED_ORIGINS` | Địa chỉ React được gọi API, cách nhau bằng dấu phẩy. Mặc định `http://localhost:5173`; khi deploy là tên miền Static Site. |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Tùy chọn: tạo admin đầu tiên khi khởi động (mật khẩu >= 8 ký tự). Đã có email đó thì không ghi đè. |
+| `DEMO_PASSWORD` | Tùy chọn: tạo hai tài khoản khách dùng thử `khach1@motoparts.demo`, `khach2@motoparts.demo` với mật khẩu này (>= 8 ký tự). Đã có thì giữ nguyên. |
 
 | `SUPABASE_URL` | Địa chỉ project Supabase dùng lưu ảnh sản phẩm. Bỏ trống thì mọi thao tác ảnh báo lỗi. |
 | `SUPABASE_BUCKET` | Tên bucket chứa ảnh, mặc định `photos`. Bucket phải đặt Public thì trình duyệt mới hiển thị được ảnh. |
