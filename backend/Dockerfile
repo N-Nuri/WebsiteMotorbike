@@ -6,12 +6,12 @@
 FROM maven:3.9-eclipse-temurin-17 AS build
 WORKDIR /app
 
-COPY pom.xml .
+COPY maven-settings.xml pom.xml ./
 COPY src ./src
 
 # Không tách bước dependency:go-offline: trên Render nó chạy rất lâu rồi chết với
 # "No plugin found for prefix 'dependency'". mvn package tự tải đủ thư viện cần thiết.
-RUN mvn -B -DskipTests package
+RUN mvn -B -s maven-settings.xml -DskipTests package
 
 # ---- Giai đoạn 2: chỉ chạy, không cần Maven ----
 FROM eclipse-temurin:17-jre
